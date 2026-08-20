@@ -25,10 +25,10 @@ class WindowManager {
   async createMain(defaultDirectory) {
     this.main = new BrowserWindow({
       ...{
-        width: 800,
-        height: 600,
-        minWidth: 400,
-        minHeight: 300,
+        width: 920,
+        height: 760,
+        minWidth: 640,
+        minHeight: 620,
         menuBarVisible: false,
         sandbox: false
       }, ...this.basicConfig
@@ -43,12 +43,19 @@ class WindowManager {
   }
 
   createAbout() {
+    if (this.about && !this.about.isDestroyed()) {
+      this.about.focus()
+      return
+    }
+
     this.about = new BrowserWindow({
       ...{
-        width: 450,
-        height: 600,
-        resizable: false,
-        title: this.language.title,
+        width: 640,
+        height: 720,
+        minWidth: 480,
+        minHeight: 560,
+        resizable: true,
+        title: this.language.about,
         parent: this.main,
         modal: true,
       }, ...this.basicConfig
@@ -67,11 +74,18 @@ class WindowManager {
   }
 
   createProxy(config) {
+    if (this.proxy && !this.proxy.isDestroyed()) {
+      this.proxy.focus()
+      return
+    }
+
     this.proxy = new BrowserWindow({
       ...{
-        width: 450,
-        height: 450,
-        resizable: false,
+        width: 540,
+        height: 560,
+        minWidth: 420,
+        minHeight: 480,
+        resizable: true,
         title: this.language.proxy,
         parent: this.about,
         modal: true,
@@ -90,11 +104,18 @@ class WindowManager {
   }
 
   createEdit() {
+    if (this.edit && !this.edit.isDestroyed()) {
+      this.edit.focus()
+      return
+    }
+
     this.edit = new BrowserWindow({
       ...{
-        width: 600,
-        height: 800,
-        resizable: false,
+        width: 760,
+        height: 780,
+        minWidth: 560,
+        minHeight: 620,
+        resizable: true,
         title: this.language.edit,
         parent: this.main,
         modal: true,
@@ -110,11 +131,18 @@ class WindowManager {
   }
 
   createUrl() {
+    if (this.url && !this.url.isDestroyed()) {
+      this.url.focus()
+      return
+    }
+
     this.url = new BrowserWindow({
       ...{
-        width: 450,
-        height: 150,
-        resizable: false,
+        width: 580,
+        height: 300,
+        minWidth: 420,
+        minHeight: 240,
+        resizable: true,
         title: this.language.url,
         parent: this.edit,
         modal: true,

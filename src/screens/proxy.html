@@ -3,50 +3,60 @@
 
 <head>
   <meta charset="UTF-8">
-  <!-- https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP -->
   <meta http-equiv="Content-Security-Policy" content="
-      default-src 'self'; 
-      script-src 'self'; 
-      img-src 'self' https://*;
-      style-src 'self' https://www.nerdfonts.com/assets/css/webfont.css;
-      font-src 'self' https://www.nerdfonts.com/assets/fonts/Symbols-2048-em%20Nerd%20Font%20Complete.woff2
+      default-src 'self';
+      script-src 'self';
+      style-src 'self';
+      font-src 'self'
     ">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="common.css">
   <link rel="stylesheet" href="proxy.css">
 </head>
 
 <body>
-  <div id="titleBarContainer">
-    <div id="titleBar" class="draggable">
-      <span id="header" class="draggable header"></span>
+  <div id="titleBarContainer" class="title-bar-container draggable">
+    <div id="titleBar" class="title-bar">
+      <span id="header" class="title-brand draggable"></span>
     </div>
   </div>
-  <div class="main-container">
-    <div class="input-container">
-      <span class="txt" id="hostTxt"></span>
-      <input type="text" id="hostInput" class="url-input" id="hostInput">
-    </div>
-    <div class="input-container">
-      <span class="txt" id="portTxt"></span>
-      <input type="text" id="portInput" class="url-input" id="portInput">
-    </div>
-    <div class="input-container">
-      <span class="txt" id="protoTxt"></span>
-      <select name="protocol" id="protoSelect", class="proto-select">
-        <option value="http">HTTP</option>
-        <option value="https">HTTPS</option>
-        <option value="socks">SOCKS5</option>
-      </select>
-      <span class="txt" id="enableTxt"></span>
-      <label class="switch">
-        <input type="checkbox" id="enableSwitch">
-        <span class="slider round"></span>
+  <main class="screen-content proxy-layout">
+    <section class="panel proxy-panel">
+      <p class="proxy-intro" id="proxyDescription"></p>
+
+      <label class="toggle-row" for="enableSwitch">
+        <span>
+          <strong id="enableTxt"></strong>
+          <small id="enableHelp"></small>
+        </span>
+        <input type="checkbox" id="enableSwitch" role="switch">
       </label>
-    </div>
-    <div class="button-container">
-      <button type="button" id="accButton" class="act-button acc-button"><i class="nf nf-oct-check"></i></button>
-      <button type="button" id="decButton" class="act-button dec-button"><i class="nf nf-oct-x"></i></button>
-    </div>
-  </div>
+
+      <div class="field">
+        <label class="field-label" id="hostTxt" for="hostInput"></label>
+        <input type="text" id="hostInput" class="control" spellcheck="false">
+      </div>
+      <div class="proxy-row">
+        <div class="field">
+          <label class="field-label" id="portTxt" for="portInput"></label>
+          <input type="number" id="portInput" class="control" min="1" max="65535">
+        </div>
+        <div class="field">
+          <label class="field-label" id="protoTxt" for="protoSelect"></label>
+          <select name="protocol" id="protoSelect" class="control">
+            <option value="http">HTTP</option>
+            <option value="https">HTTPS</option>
+            <option value="socks">SOCKS5</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="decButton" class="button button-secondary"></button>
+        <button type="button" id="accButton" class="button button-primary"></button>
+      </div>
+    </section>
+  </main>
   <script src="proxy.js"></script>
 </body>
 

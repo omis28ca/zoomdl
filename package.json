@@ -10,6 +10,7 @@
     "publish": "electron-forge publish"
   },
   "author": "omis28ca",
+  "repository": "github:PMSOFT/zoomdl",
   "license": "MIT",
   "devDependencies": {
     "@electron-forge/cli": "^6.4.1",

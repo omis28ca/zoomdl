@@ -3,62 +3,82 @@
 
 <head>
   <meta charset="UTF-8">
-  <!-- https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP -->
   <meta http-equiv="Content-Security-Policy" content="
-      default-src 'self'; 
-      script-src 'self'; 
+      default-src 'self';
+      script-src 'self';
       img-src 'self' https://*;
-      style-src 'self' https://www.nerdfonts.com/assets/css/webfont.css;
-      font-src 'self' https://www.nerdfonts.com/assets/fonts/Symbols-2048-em%20Nerd%20Font%20Complete.woff2
+      style-src 'self';
+      font-src 'self'
     ">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="common.css">
   <link rel="stylesheet" href="edit.css">
 </head>
 
 <body>
-  <div id="titleBarContainer">
-    <div id="titleBar" class="draggable">
-      <span id="header" class="draggable header"></span>
+  <div id="titleBarContainer" class="title-bar-container draggable">
+    <div id="titleBar" class="title-bar">
+      <span id="header" class="title-brand draggable"></span>
     </div>
   </div>
-  <div class="container">
-    <button type="button" id="artButton" class="art-button" disabled></button>
-    <img class="art" id="art">
-    <div class="art-button-container" id="artButtonContainer">
-      <button type="button" id="urlButton" class="url-button art-buttons"></button>
-      <button type="button" id="fileButton" class="file-button art-buttons"></button>
-    </div>
-    <div class="meta-container" id="metaContainer">
-      <div class="txt-container">
-        <span class="txt" id="titleTxt"></span>
-        <span class="txt" id="artistTxt"></span>
-        <span class="txt" id="albumTxt"></span>
-        <span class="txt" id="yearTxt"></span>
-        <span class="txt" id="genreTxt"></span>
-        <span class="txt" id="albumArtistTxt"></span>
+  <main class="screen-content edit-layout">
+    <section class="panel metadata-panel">
+      <div class="artwork-column">
+        <button type="button" id="artButton" class="artwork-button" disabled>
+          <img class="artwork-preview" id="art" alt="">
+          <span id="artHint" class="artwork-overlay"></span>
+        </button>
+        <div class="artwork-actions" id="artButtonContainer" hidden>
+          <button type="button" id="urlButton" class="button button-secondary"></button>
+          <button type="button" id="fileButton" class="button button-secondary"></button>
+        </div>
       </div>
-      <div class="input-container">
-        <input type="text" class="input" id="title">
-        <input type="text" class="input" id="artist">
-        <input type="text" class="input" id="album">
-        <input type="text" class="input" id="year" maxlength="4">
-        <input type="text" class="input" id="genre">
-        <input type="text" class="input" id="albumArtist">
+
+      <div class="metadata-fields" id="metaContainer">
+        <div class="field">
+          <label class="field-label" id="titleTxt" for="title"></label>
+          <input type="text" class="control" id="title">
+        </div>
+        <div class="field">
+          <label class="field-label" id="artistTxt" for="artist"></label>
+          <input type="text" class="control" id="artist">
+        </div>
+        <div class="field">
+          <label class="field-label" id="albumTxt" for="album"></label>
+          <input type="text" class="control" id="album">
+        </div>
+        <div class="metadata-row">
+          <div class="field">
+            <label class="field-label" id="yearTxt" for="year"></label>
+            <input type="text" inputmode="numeric" class="control" id="year" maxlength="4">
+          </div>
+          <div class="field">
+            <label class="field-label" id="genreTxt" for="genre"></label>
+            <input type="text" class="control" id="genre">
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label" id="albumArtistTxt" for="albumArtist"></label>
+          <input type="text" class="control" id="albumArtist">
+        </div>
+        <div class="field">
+          <label class="field-label" id="lrcTxt" for="lrcSelect"></label>
+          <select name="lyrics" id="lrcSelect" class="control" disabled>
+            <option id="lyricsNone" value="none"></option>
+            <option id="lyricsSynced" value="sync"></option>
+            <option id="lyricsPlain" value="plain"></option>
+          </select>
+          <p class="field-hint" id="lyricsHint"></p>
+        </div>
       </div>
-    </div>
-    <div id="buttonContainer" class="button-container">
-      <span class="txt" id="lrcTxt">Lyrics:</span>
-      <select name="lyrics" id="lrcSelect" class="lrc-select" disabled>
-        <option value="none">None</option>
-        <option value="sync">Synced</option>
-        <option value="plain">Plain</option>
-      </select>
-      <button type="button" id="relButton" class="act-button rel-button" disabled><i
-          class="nf nf-oct-sync"></i></button>
-      <button type="button" id="accButton" class="act-button acc-button" disabled><i
-          class="nf nf-oct-check"></i></button>
-      <button type="button" id="decButton" class="act-button dec-button"><i class="nf nf-oct-x"></i></button>
-    </div>
-  </div>
+
+      <footer id="buttonContainer" class="actions metadata-actions">
+        <button type="button" id="relButton" class="button button-secondary" disabled></button>
+        <button type="button" id="decButton" class="button button-secondary"></button>
+        <button type="button" id="accButton" class="button button-primary" disabled></button>
+      </footer>
+    </section>
+  </main>
   <script src="edit.js"></script>
 </body>
 

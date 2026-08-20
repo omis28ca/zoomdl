@@ -3,50 +3,88 @@
 
 <head>
   <meta charset="UTF-8">
-  <!-- https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP -->
   <meta http-equiv="Content-Security-Policy" content="
-      default-src 'self'; 
-      script-src 'self'; 
-      style-src 'self' https://www.nerdfonts.com/assets/css/webfont.css;
-      font-src 'self' https://www.nerdfonts.com/assets/fonts/Symbols-2048-em%20Nerd%20Font%20Complete.woff2
+      default-src 'self';
+      script-src 'self';
+      style-src 'self';
+      font-src 'self'
     ">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="common.css">
   <link rel="stylesheet" href="index.css">
   <title>ZoomDL</title>
 </head>
 
 <body>
-  <div id="titleBarContainer">
-    <div id="titleBar" class="draggable">
-      <button type="button" id="aboutButton" class="non-draggable act-button about-button"><i
-          class="nf nf-oct-info"></i></button>
-      <span class="draggable header">ZoomDL</span>
+  <div id="titleBarContainer" class="title-bar-container draggable">
+    <div id="titleBar" class="title-bar">
+      <div class="title-actions">
+        <button type="button" id="aboutButton" class="title-action non-draggable"></button>
+      </div>
+      <span class="title-brand draggable">ZoomDL</span>
     </div>
   </div>
-  <section class="container">
-    <span class="waiting-label" id="waitingLabel"></span>
-    <div class="button-container">
-      <button type="button" id="dlButton" class="act-button"><i class="nf nf-fa-download"></i></button>
-      <input type="text" id="inputURL" class="input-url"></input>
-      <button type="button" id="setButton" class="act-button"><i class="nf nf-md-cog"></i></button>
-    </div>
-    <div class="bottom-container">
-      <div class="ord-container">
-        <span class="txt" id="extTitle"></span>
-        <select class="ext-select" id="extVal" name="extension">
-          <option value="mp3">mp3</option>
-        </select>
-        <span class="txt" id="ordTitle"></span>
-        <select class="ord-select" id="ordSelect" name="order">
-          <option value="none">None</option>
-          <option value="strict">Strict</option>
-        </select>
+  <main class="screen-content app-layout">
+    <header class="hero">
+      <p class="eyebrow" id="eyebrow"></p>
+      <h1 id="heroTitle"></h1>
+      <p class="hero-copy" id="heroDescription"></p>
+    </header>
+
+    <section class="workflow-card panel" aria-labelledby="urlTitle">
+      <div class="status-row" id="statusRow" data-state="ready">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="waitingLabel" role="status" aria-live="polite"></span>
       </div>
-      <div class="loc-container">
-        <input type="text" id="inputLocation" class="input-location"></input>
-        <button type="button" id="locButton" class="act-button"><i class="nf nf-custom-folder_oct"></i></button>
+
+      <div class="field">
+        <label class="field-label" id="urlTitle" for="inputURL"></label>
+        <input type="url" id="inputURL" class="control url-control" autocomplete="off" spellcheck="false"
+          aria-describedby="urlHelp">
+        <p class="field-hint" id="urlHelp"></p>
       </div>
-    </div>
-  </section>
+
+      <div class="settings-grid">
+        <div class="field">
+          <label class="field-label" id="extTitle" for="extVal"></label>
+          <select class="control" id="extVal" name="extension">
+            <option value="mp3">MP3</option>
+            <option value="opus">OPUS</option>
+            <option value="m4a">M4A</option>
+            <option value="flac">FLAC</option>
+          </select>
+          <p class="field-hint" id="formatHelp"></p>
+        </div>
+
+        <div class="field">
+          <label class="field-label" id="ordTitle" for="ordSelect"></label>
+          <select class="control" id="ordSelect" name="order">
+            <option id="orderNone" value="none"></option>
+            <option id="orderStrict" value="strict"></option>
+          </select>
+          <p class="field-hint" id="orderHelp"></p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label" id="destinationTitle" for="inputLocation"></label>
+        <div class="destination-row">
+          <input type="text" id="inputLocation" class="control" spellcheck="false">
+          <button type="button" id="locButton" class="button button-secondary"></button>
+        </div>
+        <p class="field-hint" id="destinationHelp"></p>
+      </div>
+
+      <div class="download-progress" id="progressContainer" hidden>
+        <progress id="downloadProgress" max="100" value="0"></progress>
+      </div>
+
+      <div class="actions main-actions">
+        <button type="button" id="setButton" class="button button-secondary"></button>
+        <button type="button" id="dlButton" class="button button-primary"></button>
+      </div>
+    </section>
+  </main>
   <script src="index.js"></script>
 </body>
 

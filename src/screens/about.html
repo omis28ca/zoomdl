@@ -3,49 +3,65 @@
 
 <head>
   <meta charset="UTF-8">
-  <!-- https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP -->
   <meta http-equiv="Content-Security-Policy" content="
-      default-src 'self'; 
-      script-src 'self'; 
-      img-src 'self' https://*;
-      style-src 'self' https://www.nerdfonts.com/assets/css/webfont.css;
-      font-src 'self' https://www.nerdfonts.com/assets/fonts/Symbols-2048-em%20Nerd%20Font%20Complete.woff2
+      default-src 'self';
+      script-src 'self';
+      img-src 'self';
+      style-src 'self';
+      font-src 'self'
     ">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="common.css">
   <link rel="stylesheet" href="about.css">
 </head>
 
 <body>
-  <div id="titleBarContainer">
-    <div id="titleBar" class="draggable">
-      <button type="button" id="resetButton" class="non-draggable act-button reset-button" title=""><i
-        class="nf nf-oct-iterations"></i></button>
-      <button type="button" id="clearButton" class="non-draggable act-button reset-button clear-button" title=""><i
-        class="nf nf-oct-trash"></i></button>
-      <button type="button" id="proxyButton" class="non-draggable act-button reset-button proxy-button" title=""><i
-        class="nf nf-oct-server"></i></button>
-      <span id="header" class="draggable header"></span>
+  <div id="titleBarContainer" class="title-bar-container draggable">
+    <div id="titleBar" class="title-bar">
+      <span id="header" class="title-brand draggable"></span>
     </div>
   </div>
-  <div class="container txt">
-    <img src="..\..\assets\images\icon.ico">
-    <p>ZoomDL</p>
-    <span>
-      ZoomDL is an app created for sole purpose of
-      downloading music off YouTube Music in particular and YouTube in general. <br>
-      It does not download video, only audio. <br>
-      <br>
+  <main class="screen-content settings-layout">
+    <section class="about-heading">
+      <img src="..\..\assets\images\icon.png" alt="ZoomDL">
+      <div>
+        <h1>ZoomDL</h1>
+        <p id="aboutDescription"></p>
+      </div>
+    </section>
 
-    </span>
-    <div class="lang-container">
-      <span id="langTxt"></span>
-      <select name="language" id="langSelect">
-        <option value="en">English</option>
-      </select>
-      <span id="styleTxt"></span>
-      <select name="style" id="styleSelect" class="style-select">
-        <!-- Styles populate here -->
-      </select>
-    </div>
-  </div>
+    <section class="panel settings-panel">
+      <h2 id="appearanceTitle"></h2>
+      <div class="settings-grid">
+        <div class="field">
+          <label class="field-label" id="langTxt" for="langSelect"></label>
+          <select name="language" id="langSelect" class="control">
+            <option value="en">English</option>
+            <option value="ru">Русский</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="field-label" id="styleTxt" for="styleSelect"></label>
+          <select name="style" id="styleSelect" class="control"></select>
+        </div>
+      </div>
+      <p class="field-hint" id="preferencesHint"></p>
+    </section>
+
+    <section class="panel settings-panel">
+      <h2 id="networkTitle"></h2>
+      <p class="section-copy" id="networkDescription"></p>
+      <button type="button" id="proxyButton" class="button button-secondary"></button>
+    </section>
+
+    <section class="panel settings-panel">
+      <h2 id="maintenanceTitle"></h2>
+      <p class="section-copy" id="maintenanceDescription"></p>
+      <div class="maintenance-actions">
+        <button type="button" id="clearButton" class="button button-secondary"></button>
+        <button type="button" id="resetButton" class="button button-danger"></button>
+      </div>
+    </section>
+  </main>
   <script src="about.js"></script>
 </body>

@@ -1,7 +1,15 @@
 :root {
+  --ui-color-scheme: light;
   --background-color: hsl(220, 0%, 95%);
   --background-color-darker: hsl(220, 0%, 90%);
   --background-color-lighter: hsl(220, 0%, 100%);
+  --surface-color: hsl(0, 0%, 100%);
+  --surface-raised-color: hsl(0, 0%, 92%);
+  --border-color: hsl(0, 0%, 72%);
+  --muted-text-color: hsl(0, 0%, 38%);
+  --accent-color: hsl(0, 0%, 18%);
+  --accent-text-color: hsl(0, 0%, 100%);
+  --focus-color: hsl(0, 0%, 18%);
   --header-color: hsl(220, 0%, 92%);
   --header-text: hsl(0, 0%, 0%);
   --text: hsl(0, 0%, 0%);

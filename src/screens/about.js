@@ -1,16 +1,23 @@
 const $ = (id) => document.getElementById(id) 
 let language = window.electronAPI.language
 
-$('resetButton').addEventListener('click', () => {window.electronAPI.sendResetDependencies()})
-$('clearButton').addEventListener('click', () => {window.electronAPI.sendClearCache()})
-$('proxyButton').addEventListener('click', () => {window.electronAPI.sendOpenProxy()})
+$('resetButton').addEventListener('click', () => { window.electronAPI.sendResetDependencies() })
+$('clearButton').addEventListener('click', () => { window.electronAPI.sendClearCache() })
+$('proxyButton').addEventListener('click', () => { window.electronAPI.sendOpenProxy() })
 
-$('resetButton').title = language.resdep
-$('clearButton').title = language.cache
-$('proxyButton').title = language.proxy
 $('header').textContent = language.about
-$('langTxt').textContent = language.language + ':'
-$('styleTxt').textContent = language.style + ':'
+$('aboutDescription').textContent = language.aboutDescription
+$('appearanceTitle').textContent = language.appearance
+$('langTxt').textContent = language.language
+$('styleTxt').textContent = language.style
+$('preferencesHint').textContent = language.preferencesHint
+$('networkTitle').textContent = language.network
+$('networkDescription').textContent = language.networkDescription
+$('maintenanceTitle').textContent = language.maintenance
+$('maintenanceDescription').textContent = language.maintenanceDescription
+$('resetButton').textContent = language.resdep
+$('clearButton').textContent = language.cache
+$('proxyButton').textContent = language.proxy
 $('langSelect').value = language.current
 
 window.onload = async () => {

@@ -1,7 +1,15 @@
 :root {
+  --ui-color-scheme: dark;
   --background-color: #1e1e2e;
   --background-color-darker: #151520;
   --background-color-lighter: #252538;
+  --surface-color: #252538;
+  --surface-raised-color: #181825;
+  --border-color: #45475a;
+  --muted-text-color: #a6adc8;
+  --accent-color: #89b4fa;
+  --accent-text-color: #11111b;
+  --focus-color: #89b4fa;
   --header-color: #181825;
   --header-text: #ffffff;
   --text: #ffffff;

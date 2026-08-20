@@ -11,7 +11,7 @@ let genre = $('genre')
 let albumArtist = $('albumArtist')
 
 $('accButton').addEventListener('click', () => { applyMetadata() })
-$('artButton').addEventListener('click', () => { createArtButtons() })
+$('artButton').addEventListener('click', () => { toggleArtButtons() })
 $('decButton').addEventListener('click', () => { window.close() })
 $('urlButton').addEventListener('click', () => { window.electronAPI.sendOpenUrl() })
 $('fileButton').addEventListener('click', () => { window.electronAPI.sendOpenArt() })
@@ -20,19 +20,24 @@ $('relButton').addEventListener('click', () => { window.electronAPI.sendReloadMe
 $('header').textContent = language.loading
 $('urlButton').textContent = language.loadurl
 $('fileButton').textContent = language.loadfile
-$('titleTxt').textContent = language.title + ':'
-$('artistTxt').textContent = language.artist + ':'
-$('albumTxt').textContent = language.album + ':'
-$('yearTxt').textContent = language.year + ':'
-$('genreTxt').textContent = language.genre + ':'
-$('albumArtistTxt').textContent = language.albumartist + ':'
-$('lrcTxt').textContent = language.lyrics + ':'
-$('accButton').title = language.accept
-$('relButton').title = language.reset
-$('decButton').title = language.decline
-lyrics.title = language.lrcwarn
+$('titleTxt').textContent = language.title
+$('artistTxt').textContent = language.artist
+$('albumTxt').textContent = language.album
+$('yearTxt').textContent = language.year
+$('genreTxt').textContent = language.genre
+$('albumArtistTxt').textContent = language.albumartist
+$('lrcTxt').textContent = language.lyrics
+$('lyricsNone').textContent = language.lyricsNone
+$('lyricsSynced').textContent = language.lyricsSynced
+$('lyricsPlain').textContent = language.lyricsPlain
+$('lyricsHint').textContent = language.lrcwarn
+$('artHint').textContent = language.changeArtwork
+$('accButton').textContent = language.save
+$('relButton').textContent = language.reset
+$('decButton').textContent = language.cancel
 
 window.electronAPI.onRecieveMetadata((_event, metadata) => {
+  $('header').textContent = language.edit
   art.setAttribute('src', metadata.art)
   title.value = metadata.track ? metadata.track : ""
   artist.value = metadata.artist ? metadata.artist : ""
@@ -42,7 +47,6 @@ window.electronAPI.onRecieveMetadata((_event, metadata) => {
   albumArtist.value = metadata.album_artist ? metadata.album_artist : ""
   lyrics.value = metadata.lyrics ? metadata.lyrics : "none"
   lyrics.removeAttribute('disabled')
-  setTimeout(() => { $('header').textContent = language.edit }, 1) // it works only this way and I don't know why
   $('accButton').removeAttribute('disabled')
   $('relButton').removeAttribute('disabled')
   $('artButton').removeAttribute('disabled')
@@ -67,7 +71,6 @@ const applyMetadata = () => {
   window.close()
 }
 
-const createArtButtons = () => {
-  $('artButtonContainer').style.display = $('artButtonContainer').style.display === "flex" ? "none" : "flex"
-  $('metaContainer').style.paddingTop = $('metaContainer').style.paddingTop === "0px" ? "5%" : "0px"
+const toggleArtButtons = () => {
+  $('artButtonContainer').hidden = !$('artButtonContainer').hidden
 }
