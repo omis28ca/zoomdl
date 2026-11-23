@@ -254,7 +254,6 @@ const startDownload = async (_event, videoURL, dirPath, ext, order) => {
   if (order === 'strict') args.push('--parse-metadata', "playlist_index:%(track_number)s")
   if (proxy.proxy) args.push('--proxy', `${proxy.proto}://${proxy.host}:${proxy.port}`)
   if (!args.includes('--js-runtimes')) args.push(...ytDlpRuntimeArgs)
-  if (!args.includes('--extractor-args')) args.push('--extractor-args', 'youtube:player_client=web_embedded')
   if (!/^(?:https?:\/\/)?(?:[^/]+\.)?youtube\.com\/playlist(?:[/?#]|$)/i.test(videoURL)) args.push('--no-playlist')
 
   args.push(

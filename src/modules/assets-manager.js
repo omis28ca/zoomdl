@@ -5,7 +5,9 @@ const path = require('path')
 const os = require('os')
 
 const getLocalPath = require("./local-path").default
-const { throwErr } = require('./throw-err')
+const { throwErr, logStream } = require('./throw-err')
+
+const UPDATE_CHECK_INTERVAL_MS = 24 * 60 * 60 * 1000
 
 const YTDlpWrap = require('yt-dlp-wrap').default
 
@@ -62,7 +64,28 @@ class AssetsManager {
         }
 
         await YTDlpWrap.downloadFromGithub(ytDlpExecPath)
+        return
       }
+
+      this.checkYtDlpUpdate(ytDlpExecPath, ytDlpDirPath)
+    })
+  }
+
+  checkYtDlpUpdate(ytDlpExecPath, ytDlpDirPath) {
+    let lastCheckPath = path.join(ytDlpDirPath, "last-update-check")
+    let lastCheck = fs.existsSync(lastCheckPath) ? Number(fs.readFileSync(lastCheckPath, 'utf-8')) : 0
+
+    if (Date.now() - lastCheck < UPDATE_CHECK_INTERVAL_MS) return
+
+    execFile(ytDlpExecPath, ['-U'], (error, stdout) => {
+      fs.writeFileSync(lastCheckPath, String(Date.now()))
+
+      if (error) {
+        throwErr('YT-DLP self-update failed: ' + error.message)
+        return
+      }
+
+      if (stdout) logStream.write(`[info] ${stdout.trim()}\n`)
     })
   }
 
